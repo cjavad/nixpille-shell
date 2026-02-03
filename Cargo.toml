@@ -1,0 +1,21 @@
+[package]
+name = "nixpille-shell"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4"
+clap = { version = "4.5.56", features = ["derive", "env"] }
+gdk4 = "0.10"
+glib = "0.21"
+greetd_ipc = { version = "0.10.3", features = ["sync-codec"] }
+gtk4-session-lock = { version = "0.3", features = ["v1_1"] }
+pam-client = "0.5.0"
+tracing-subscriber = "0.3.22"
+
+[dependencies.ori-native]
+path = "../ori-native"
+features = ["layer-shell", "session-lock"]
+# git = "https://github.com/ori-ui/ori-native.git"
+# rev = "e44646774bb63053edb5fd5fe226980f655d19af"
+
