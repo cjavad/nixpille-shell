@@ -1,21 +1,33 @@
 [package]
-name = "nixpille-shell"
-version = "0.1.0"
+name    = "nixpille"
+version = "0.2.0"
 edition = "2024"
 
+[[bin]]
+name = "nixpille"
+path = "src/main.rs"
+
 [dependencies]
-chrono = "0.4"
-clap = { version = "4.5.56", features = ["derive", "env"] }
-gdk4 = "0.10"
-glib = "0.21"
-greetd_ipc = { version = "0.10.3", features = ["sync-codec"] }
-gtk4-session-lock = { version = "0.3", features = ["v1_1"] }
-pam-client = "0.5.0"
-tracing-subscriber = "0.3.22"
+chrono             = "0.4"
+clap               = { version = "4.5", features = ["derive", "env", "string"] }
+dirs               = "6"
+futures-util       = "0.3"
+gdk4               = "0.11"
+glib               = "0.22"
+greetd_ipc         = { version = "0.10", features = ["sync-codec"] }
+gtk4-session-lock  = { version = "0.4", features = ["v1_1"] }
+hyprland           = "0.4.0-beta.3"
+notify-rust        = "4"
+pam-client         = "0.5"
+serde              = { version = "1", features = ["derive"] }
+serde_json         = "1"
+tokio              = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
+toml               = "1"
+tracing            = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zbus               = "5"
 
 [dependencies.ori-native]
-path = "../ori-native"
+git      = "https://github.com/ori-ui/ori-native.git"
+rev      = "701f981d98e931065d1ee6b1b14ea878cf0acaa6"
 features = ["layer-shell", "session-lock"]
-# git = "https://github.com/ori-ui/ori-native.git"
-# rev = "e44646774bb63053edb5fd5fe226980f655d19af"
-

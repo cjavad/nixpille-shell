@@ -1,0 +1,15 @@
+[Unit]
+Description=nixpille shelld — Hyprland event bridge and com.nixpille.Shell1 DBus service
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=com.nixpille.Shell1
+ExecStart=%h/.nix-profile/bin/nixpille shelld
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -56,13 +56,17 @@ pub fn post_auth_response(
     stream: &mut UnixStream,
     response: Option<String>,
 ) -> Result<GreetdResult, String> {
-    send_request(stream, Request::PostAuthMessageResponse { response })
+    send_request(
+        stream,
+        Request::PostAuthMessageResponse { response },
+    )
 }
 
 pub fn start_session(stream: &mut UnixStream, cmd: Vec<String>) -> Result<GreetdResult, String> {
     send_request(stream, Request::StartSession { cmd, env: vec![] })
 }
 
+#[allow(dead_code)]
 pub fn cancel_session(stream: &mut UnixStream) -> Result<(), String> {
     Request::CancelSession
         .write_to(stream)
